@@ -1964,16 +1964,22 @@ window.loadPayPalSDK = function(){
 
           var orderNum = 'D-' + Math.random().toString(36).substr(2, 6).toUpperCase();
 
+          var _balloonTypeLabels = {latex:'Latex (rund)',herz:'Herz-Ballon',stern:'Stern-Ballon',folie:'Folienballon Premium',bubble:'Bubble-Ballon (transparent)'};
+          var _fillingLabels = {none:'Keine',  'mini-balloons':'Mini-Ballons',confetti:'Konfetti',hearts:'Herzen',stars:'Sterne',flowers:'Blumen',butterflies:'Schmetterlinge',helium:'Helium'};
+          var _designLabels = {default:'Standard',birthday:'Geburtstag',valentine:'Valentinstag',graduation:'Abschluss',wedding:'Hochzeit',newborn:'Neugeborenes',congrats:'Glückwünsche',christmas:'Weihnachten'};
+          var _effectLabels = {normal:'Normal',bold:'Fett',italic:'Kursiv',shadow:'Mit Schatten',outline:'Umriss',glitter:'Glitzer'};
           var ppItemsSummary = cart.map(function(i, idx) {
             var name = i.productName || i.message || 'Ballon';
             var details = [];
             if (i.message) details.push('Text: ' + i.message);
             if (i.symbol) details.push('Symbol: ' + i.symbol);
-            if (i.balloonColor) details.push('Farbe: ' + i.balloonColor);
-            if (i.textColor) details.push('Schriftfarbe: ' + i.textColor);
-            if (i.balloonType && i.balloonType !== 'latex') details.push('Typ: ' + i.balloonType);
-            if (i.filling) details.push('Füllung: ' + i.filling);
-            if (i.textEffect && i.textEffect !== 'normal') details.push('Effekt: ' + i.textEffect);
+            if (i.balloonColor) details.push('Farbe: ' + (i.balloonColorName || i.balloonColor));
+            if (i.textColor) details.push('Schriftfarbe: ' + (i.textColorName || i.textColor));
+            if (i.balloonType) details.push('Typ: ' + (_balloonTypeLabels[i.balloonType] || i.balloonType));
+            if (i.design && i.design !== 'default') details.push('Design: ' + (_designLabels[i.design] || i.design));
+            if (i.filling) details.push('Füllung: ' + (_fillingLabels[i.filling] || i.filling));
+            if (i.textEffect && i.textEffect !== 'normal') details.push('Effekt: ' + (_effectLabels[i.textEffect] || i.textEffect));
+            if (i.fontSize) details.push('Schriftgröße: ' + i.fontSize + 'px');
             if (i.card) details.push('Karte: ' + i.card);
             if (i.persona) details.push('Hinweis: ' + i.persona);
             if (i.customImage) details.push('Eigenes Bild: ja');
@@ -2025,7 +2031,17 @@ window.loadPayPalSDK = function(){
               var _ownerOrders = [
                 { name: '👤 ' + (_ppName||'–') + ' | 📞 ' + (_ppPhone||'–'), price: '–', units: '' },
                 { name: '📧 ' + (_customerEmail||'Gast') + ' | 📍 ' + (_ppStreet ? _ppStreet + ', ' + _ppPlz + ' ' + _ppOrt : '–'), price: '–', units: '' }
-              ].concat(_cart.map(function(item) { return { name: item.name || item.productName || item.message || 'Ballon', price: item.price.toFixed(2), units: 1 }; }));
+              ].concat(_cart.map(function(item) {
+                var _dets = [];
+                if (item.balloonColorName || item.balloonColor) _dets.push('Farbe: ' + (item.balloonColorName || item.balloonColor));
+                if (item.textColorName || item.textColor) _dets.push('Schrift: ' + (item.textColorName || item.textColor));
+                if (item.balloonType) _dets.push('Typ: ' + (_balloonTypeLabels[item.balloonType] || item.balloonType));
+                if (item.filling) _dets.push('Füllung: ' + (_fillingLabels[item.filling] || item.filling));
+                if (item.textEffect && item.textEffect !== 'normal') _dets.push('Effekt: ' + (_effectLabels[item.textEffect] || item.textEffect));
+                if (item.design && item.design !== 'default') _dets.push('Design: ' + (_designLabels[item.design] || item.design));
+                var _iname = (item.message ? '"' + item.message + '"' : 'Ballon') + (_dets.length ? ' · ' + _dets.join(' · ') : '');
+                return { name: _iname, price: item.price.toFixed(2), units: 1 };
+              }));
               emailjs.send('service_njmc1nf', 'template_l8cb34c', {
                 email: 'jidvian.raluca@yahoo.com', order_id: '🛍️ NEUE BESTELLUNG – ' + _orderNum,
                 orders: _ownerOrders,
@@ -2039,12 +2055,14 @@ window.loadPayPalSDK = function(){
               var name = item.productName || item.message || 'Ballon';
               var details_text = [];
               if (item.message) details_text.push('✏️ Text: ' + item.message);
-              if (item.symbol) details_text.push('Symbol: ' + item.symbol);
-              if (item.balloonColor) details_text.push('🎨 Farbe: ' + item.balloonColor);
-              if (item.textColor) details_text.push('Schriftfarbe: ' + item.textColor);
-              if (item.balloonType && item.balloonType !== 'latex') details_text.push('Typ: ' + item.balloonType);
-              if (item.filling && item.filling !== 'mini-balloons') details_text.push('Füllung: ' + item.filling);
-              if (item.textEffect && item.textEffect !== 'normal') details_text.push('Effekt: ' + item.textEffect);
+              if (item.symbol) details_text.push('🔮 Symbol: ' + item.symbol);
+              if (item.balloonColor) details_text.push('🎨 Ballonfarbe: ' + (item.balloonColorName || item.balloonColor));
+              if (item.textColor) details_text.push('🖊️ Schriftfarbe: ' + (item.textColorName || item.textColor));
+              if (item.balloonType) details_text.push('🎈 Ballontyp: ' + (_balloonTypeLabels[item.balloonType] || item.balloonType));
+              if (item.design && item.design !== 'default') details_text.push('🎨 Design: ' + (_designLabels[item.design] || item.design));
+              if (item.filling) details_text.push('💨 Füllung: ' + (_fillingLabels[item.filling] || item.filling));
+              if (item.textEffect && item.textEffect !== 'normal') details_text.push('✨ Effekt: ' + (_effectLabels[item.textEffect] || item.textEffect));
+              if (item.fontSize) details_text.push('🔡 Schriftgröße: ' + item.fontSize + 'px');
               if (item.card) details_text.push('💌 Karte: ' + item.card);
               if (item.persona) details_text.push('💡 Hinweis: ' + item.persona);
               if (item.customImage) details_text.push('🖼️ Eigenes Bild: ja');
