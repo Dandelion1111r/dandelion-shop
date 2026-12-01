@@ -311,19 +311,6 @@
 }
 </script>
 
-<style id="gallery-slider-css">
-.prod-slider{position:relative;max-width:520px;margin:0 auto 18px;user-select:none}
-.prod-slider .slides{display:flex;overflow:hidden;border-radius:12px}
-.prod-slider .slides img{min-width:100%;max-width:100%;height:auto;object-fit:cover;border-radius:12px;display:block}
-.prod-slider .arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);border:none;border-radius:50%;width:40px;height:40px;font-size:1.3rem;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:background .2s}
-.prod-slider .arrow:hover{background:#fff}
-.prod-slider .arrow.prev{left:8px}
-.prod-slider .arrow.next{right:8px}
-.prod-slider .dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
-.prod-slider .dots span{width:9px;height:9px;border-radius:50%;background:#cbb8d8;cursor:pointer;transition:background .2s}
-.prod-slider .dots span.active{background:#8e44ad}
-@media(max-width:600px){.prod-slider .arrow{width:34px;height:34px;font-size:1.1rem}}
-</style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Zum Inhalt springen</a>
@@ -963,16 +950,25 @@ if('serviceWorker' in navigator){
     var slides=slider.querySelector('.slides');
     var imgs=slides.querySelectorAll('img');
     var dots=slider.querySelectorAll('.dots span');
+    var n=imgs.length;
     var idx=0;
-    function go(n){idx=(n+imgs.length)%imgs.length;slides.style.transform='translateX(-'+idx*100+'%)';dots.forEach(function(d,i){d.classList.toggle('active',i===idx)});}
+    function go(i){
+      idx=(i+n)%n;
+      slides.scrollTo({left:idx*slides.offsetWidth,behavior:'smooth'});
+      dots.forEach(function(d,j){d.classList.toggle('active',j===idx);});
+    }
     slider.querySelector('.prev').addEventListener('click',function(){go(idx-1);});
     slider.querySelector('.next').addEventListener('click',function(){go(idx+1);});
     dots.forEach(function(d,i){d.addEventListener('click',function(){go(i);});});
-    // touch / swipe support
-    var tx=0;
-    slides.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
-    slides.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40){go(idx+(dx<0?1:-1));}},{passive:true});
-    go(0);
+    // touch: update dot on scroll end
+    var t;
+    slides.addEventListener('scroll',function(){
+      clearTimeout(t);
+      t=setTimeout(function(){
+        var i=Math.round(slides.scrollLeft/slides.offsetWidth);
+        if(i!==idx){idx=i;dots.forEach(function(d,j){d.classList.toggle('active',j===idx);});}
+      },80);
+    },{passive:true});
   });
 })();
 </script>
