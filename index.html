@@ -2264,6 +2264,52 @@ window.loadPayPalSDK = function(){
     document.getElementById('ordersModal').style.display = 'none';
   };
 
+  function renderBalloonMini(item) {
+    var bc = item.balloonColor || '#FF69B4';
+    var tc = item.textColor || '#fff';
+    var txt = item.message ? item.message.substring(0,12) + (item.message.length>12?'…':'') : '';
+    var sym = item.symbol || '';
+    var label = txt || sym || '🎈';
+    // small SVG balloon
+    return '<svg width="54" height="70" viewBox="0 0 54 70" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">'
+      + '<ellipse cx="27" cy="26" rx="22" ry="24" fill="' + bc + '"/>'
+      + '<ellipse cx="27" cy="26" rx="22" ry="24" fill="url(#sh_' + bc.replace('#','') + ')" opacity=".35"/>'
+      + '<defs><radialGradient id="sh_' + bc.replace('#','') + '" cx="35%" cy="30%" r="60%">'
+      + '<stop offset="0%" stop-color="#fff" stop-opacity=".55"/>'
+      + '<stop offset="100%" stop-color="#000" stop-opacity=".18"/>'
+      + '</radialGradient></defs>'
+      + '<line x1="27" y1="50" x2="27" y2="68" stroke="#aaa" stroke-width="1.2"/>'
+      + '<text x="27" y="30" text-anchor="middle" dominant-baseline="middle" font-size="10" font-family="Poppins,sans-serif" fill="' + tc + '" font-weight="600">' + label.substring(0,8) + '</text>'
+      + '</svg>';
+  }
+
+  function renderItemCards(items) {
+    if (!items || !items.length) return '';
+    return '<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">'
+      + items.map(function(item) {
+        var visual = item.isKollProduct
+          ? '<div style="width:54px;height:70px;border-radius:8px;background:#f3e6f9;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;">🎁</div>'
+          : renderBalloonMini(item);
+        var name = item.isKollProduct ? (item.productName||'Produkt') : (item.message||'Ballon ohne Text');
+        var details = [];
+        if (!item.isKollProduct) {
+          if (item.balloonColorName||item.balloonColor) details.push('🎨 ' + (item.balloonColorName||item.balloonColor));
+          if (item.textColorName||item.textColor) details.push('✍️ ' + (item.textColorName||item.textColor));
+          if (item.balloonType && item.balloonType!=='latex') details.push('💠 ' + item.balloonType);
+          if (item.filling && item.filling!=='none') details.push('✨ ' + item.filling);
+          if (item.symbol) details.push(item.symbol);
+        }
+        return '<div style="display:flex;align-items:center;gap:10px;background:#fdf8ff;border:1px solid #ecdff7;border-radius:10px;padding:8px 10px;">'
+          + visual
+          + '<div style="min-width:0;flex:1;">'
+          + '<div style="font-size:0.82rem;font-weight:700;color:#4a1a7a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + name.substring(0,40) + '</div>'
+          + (details.length ? '<div style="font-size:0.75rem;color:#888;margin-top:2px;">' + details.join(' · ') + '</div>' : '')
+          + '<div style="font-size:0.78rem;color:#8e44ad;font-weight:600;margin-top:3px;">' + (item.price||0).toFixed(2).replace('.',',') + ' €</div>'
+          + '</div></div>';
+      }).join('')
+      + '</div>';
+  }
+
   function renderOrderCard(o, isOwner) {
     var date = o.createdAt && o.createdAt.toDate ? o.createdAt.toDate().toLocaleDateString('de-DE', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '–';
     var numBadge = o.orderNumber ? '<div style="background:#f3e6f9;border-radius:8px;padding:6px 12px;margin-bottom:10px;display:flex;align-items:center;gap:8px;">'
@@ -2277,14 +2323,14 @@ window.loadPayPalSDK = function(){
       + (o.addressFull ? '📍 ' + o.addressFull + '<br>' : '')
       + (o.discountCode ? '🏷️ Code: ' + o.discountCode + '<br>' : '')
       + '</div>' : '';
-    var itemsSummary = isOwner && o.itemsSummary ? '<div style="font-size:0.8rem;color:#666;margin-top:6px;white-space:pre-wrap;padding:6px 10px;background:#f9f9f9;border-radius:6px;">' + o.itemsSummary.replace(/</g,'&lt;') + '</div>' : '';
+    var itemVisuals = (o.items && o.items.length) ? renderItemCards(o.items) : '';
     return '<div style="border:1px solid var(--border);border-radius:14px;padding:14px 16px;">'
       + numBadge
       + '<div style="display:flex;justify-content:space-between;font-weight:600;color:#6b2f8c;">'
       + '<span>' + (o.itemsCount || (o.items ? o.items.length : 0)) + ' Produkt(e)</span>'
       + '<span>' + (o.total||0).toFixed(2).replace('.',',') + ' €</span></div>'
       + '<div style="font-size:0.85rem;color:#666;margin-top:4px;">📅 ' + date + ' · ' + (o.status==='paid'?'Bezahlt ✅':(o.status||'')) + '</div>'
-      + customerInfo + itemsSummary + '</div>';
+      + customerInfo + itemVisuals + '</div>';
   }
 
   function loadOrders() {
