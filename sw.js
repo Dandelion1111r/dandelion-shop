@@ -1,4 +1,4 @@
-const CACHE = 'dandelion-v7';
+const CACHE = 'dandelion-v8';
 const CACHE_FIRST = [
   '/',
   '/styles.css',
@@ -7,10 +7,21 @@ const CACHE_FIRST = [
   '/fa-subset.min.css',
   '/Dandelionlogo-fixed.webp',
   '/manifest.json',
+  // Kategorie-Seiten
+  '/geburtstag.html',
+  '/weihnachten.html',
+  '/babyparty.html',
+  '/ostern.html',
+  '/faq.html',
+  // Hero-Bilder (sichtbar im Viewport)
   '/teddybaer-geschenkballon-rot.webp',
   '/feen-blumenbox.webp',
   '/ballon-box-boho-blau-gold.webp',
-  '/ballon-box-dark-chrome-schwarz-gold.webp'
+  '/ballon-box-dark-chrome-schwarz-gold.webp',
+  '/geburtstagsballon-geschenkbox.webp',
+  '/kind-bubble-ballon-geburtstag.webp',
+  '/icon192.png',
+  '/icon512.png'
 ];
 
 self.addEventListener('install', e => {
