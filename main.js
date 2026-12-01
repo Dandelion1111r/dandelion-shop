@@ -44,7 +44,7 @@ let state={message:"",textColor:"#8e44ad",textColorName:"Lila",fontSize:20,ballo
         msg += `  📦 ${item.productName||"Produkt"}\n`;
       } else {
         if(item.message)msg += `  📝 Text: ${item.message}\n`;
-        msg += `  🎨 Ballonfarbe: ${item.balloonColor||""} | Schriftfarbe: ${item.textColor||""}\n`;
+        msg += `  🎨 Ballonfarbe: ${item.balloonColorName||item.balloonColor||""} | Schriftfarbe: ${item.textColorName||item.textColor||""}\n`;
         msg += `  Typ: ${item.balloonType||"latex"} | Füllung: ${item.filling||"–"}\n`;
         if(item.symbol)msg += `  Symbol: ${item.symbol}\n`;
         if(item.textEffect && item.textEffect!=="normal")msg += `  ✨ Text-Effekt: ${item.textEffect}\n`;
@@ -82,7 +82,7 @@ let state={message:"",textColor:"#8e44ad",textColorName:"Lila",fontSize:20,ballo
     }
     // Save order to Firestore (guest or logged-in)
     const _addrFull=[streetVal&&streetVal.trim(),plzVal&&plzVal.trim()&&ortVal&&ortVal.trim()?plzVal.trim()+" "+ortVal.trim():null].filter(Boolean).join(", ")||null;
-    const _itemsSummary=cart.map(function(i,idx){const name=i.productName||i.message||"Ballon";const details=[];if(i.message)details.push("Text: "+i.message);if(i.symbol)details.push("Symbol: "+i.symbol);if(i.balloonColor)details.push("Farbe: "+i.balloonColor);if(i.textColor)details.push("Schriftfarbe: "+i.textColor);if(i.balloonType&&i.balloonType!=="latex")details.push("Typ: "+i.balloonType);if(i.filling)details.push("Füllung: "+i.filling);if(i.textEffect&&i.textEffect!=="normal")details.push("Effekt: "+i.textEffect);if(i.design&&i.design!=="default")details.push("Design: "+i.design);if(i.card)details.push("Karte: "+i.card);if(i.persona)details.push("Hinweis: "+i.persona);if(i.customImage)details.push("Eigenes Bild: ja");return (idx+1)+". "+name+(details.length?" | "+details.join(" | "):"")+" | Preis: "+i.price.toFixed(2)+" €";}).join("\n");
+    const _itemsSummary=cart.map(function(i,idx){const name=i.productName||i.message||"Ballon";const details=[];if(i.message)details.push("Text: "+i.message);if(i.symbol)details.push("Symbol: "+i.symbol);if(i.balloonColorName||i.balloonColor)details.push("Farbe: "+(i.balloonColorName||i.balloonColor));if(i.textColorName||i.textColor)details.push("Schriftfarbe: "+(i.textColorName||i.textColor));if(i.balloonType&&i.balloonType!=="latex")details.push("Typ: "+i.balloonType);if(i.filling)details.push("Füllung: "+i.filling);if(i.textEffect&&i.textEffect!=="normal")details.push("Effekt: "+i.textEffect);if(i.design&&i.design!=="default")details.push("Design: "+i.design);if(i.card)details.push("Karte: "+i.card);if(i.persona)details.push("Hinweis: "+i.persona);if(i.customImage)details.push("Eigenes Bild: ja");return (idx+1)+". "+name+(details.length?" | "+details.join(" | "):"")+" | Preis: "+i.price.toFixed(2)+" €";}).join("\n");
     const _waOrder={userId:window.currentUser?window.currentUser.uid:"guest",email:emailVal&&emailVal.trim()||null,phone:phoneVal.trim(),name:nameVal&&nameVal.trim()||null,addressFull:_addrFull,itemsSummary:_itemsSummary,itemsCount:cart.length,orderType:"whatsapp",items:cart.map(function(i){const o=Object.assign({},i);delete o.customImage;return o;}),total:parseFloat(total),discountCode:appliedDiscount?"DANDELION10":null,shipping:shipping,status:"pending",starred:false};
     if(window.db)window.db.collection("orders").add(Object.assign(_waOrder,{createdAt:firebase.firestore.FieldValue.serverTimestamp()})).catch(function(){});
     window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
