@@ -1,4 +1,4 @@
-const CACHE = 'dandelion-v6';
+const CACHE = 'dandelion-v7';
 const CACHE_FIRST = [
   '/',
   '/styles.css',
