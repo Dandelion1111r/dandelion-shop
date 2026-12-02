@@ -1720,28 +1720,89 @@ var CAPACITY_NOTICE_TEXT = '⚠️ Wir sind aktuell sehr ausgelastet – neue Be
 <script src="main.js?v=20261007d" defer></script>
 <script>
 // ─── Search autocomplete (item 46) ───────────────────────────────────────────
+// keywords: ascunse, pentru matching inteligent
 var _searchSuggestions = [
-  {label:'Personalisierter Geburtstagsballon', url:'geburtstag.html', icon:'🎂'},
-  {label:'Geburtstagsballon mit Namen', url:'produktgeburtstagsballonblaumitblumenbox.html', icon:'🎈'},
-  {label:'Teddybär im Geschenkballon', url:'produktteddybaerimgeschenkballon.html', icon:'🧸'},
-  {label:'Geschenk zum Geburtstag', url:'geschenkbox-geburtstag.html', icon:'🎁'},
-  {label:'Hochzeitsballon Box', url:'hochzeit.html', icon:'💍'},
-  {label:'Hochzeit Geschenk', url:'ballon-hochzeit-deko.html', icon:'💐'},
-  {label:'Babyparty Ballon', url:'babyparty.html', icon:'👶'},
-  {label:'Baby Shower Geschenk', url:'produkt-baby-shower-princess-ballon.html', icon:'🍼'},
-  {label:'Ballon für Mama', url:'muttertag-ballon.html', icon:'💜'},
-  {label:'Muttertag Geschenk', url:'muttertag-ballon.html', icon:'🌷'},
-  {label:'Feen-Blumenbox', url:'produktfeenblumenbox.html', icon:'🧚'},
-  {label:'Ballon für Papa', url:'geschenkballon-mann.html', icon:'👨'},
-  {label:'Vatertag Geschenk', url:'geschenkballon-mann.html', icon:'🏆'},
-  {label:'Dark Chrome Ballon Box', url:'produktdarkchromeballonbox.html', icon:'⚫'},
-  {label:'Boho Luxe Ballon Box', url:'produktballonboxboholuxe.html', icon:'✨'},
-  {label:'Blumenkorb mit Foto', url:'produktblumenkorbmitfotomedaillon.html', icon:'📸'},
-  {label:'Teddybär Blumenbox', url:'produktteddybaerblumenbox.html', icon:'🧸'},
-  {label:'Alle Produkte', url:'kollektionen.html', icon:'🛍️'},
-  {label:'Ballons Bad Wörishofen', url:'ballons-bad-woerishofen.html', icon:'📍'},
-  {label:'Liebe & Valentinstag', url:'liebe.html', icon:'💕'},
-  {label:'Weihnachten Geschenk', url:'weihnachten.html', icon:'🎄'},
+  // Geburtstag / Party / Kinder
+  {label:'Personalisierter Geburtstagsballon', url:'geburtstag.html', icon:'🎂',
+   keys:'geburtstag party feier geschenk kind kinder junge mädchen happy birthday bday ballon'},
+  {label:'Geburtstagsballon mit Namen', url:'produktgeburtstagsballonblaumitblumenbox.html', icon:'🎈',
+   keys:'geburtstag namen personalisiert blau blumen party ballon'},
+  {label:'Geschenkbox Geburtstag', url:'geschenkbox-geburtstag.html', icon:'🎁',
+   keys:'geschenk box geburtstag party feier kind kinder'},
+  {label:'Ballon-Abschluss & Party', url:'ballon-abschluss.html', icon:'🎓',
+   keys:'abschluss abitur party feier schulabschluss'},
+
+  // Fußball / Sport / Ronaldo / Messi
+  {label:'Fußball Ballons & Geschenke', url:'fussball.html', icon:'⚽',
+   keys:'fussball fußball ronaldo cristiano messi sport fc ball kick kicker goal tor fan'},
+
+  // Baby / Kinder / Taufe
+  {label:'Babyparty Ballons', url:'babyparty.html', icon:'👶',
+   keys:'baby babyparty baby shower neugeboren geburt kind kinder schwanger mama'},
+  {label:'Baby Shower Princess Ballon', url:'produkt-baby-shower-princess-ballon.html', icon:'🍼',
+   keys:'baby shower princess girl mädchen neugeboren geburt'},
+  {label:'Taufe & Kommunion', url:'taufe-kommunion.html', icon:'🕊️',
+   keys:'taufe kommunion konfirmation kind kinder baby'},
+  {label:'Kuscheltiere & Plüsch', url:'kuscheltiere.html', icon:'🧸',
+   keys:'kuscheltier plüsch teddy teddybär kind kinder baby geschenk stitch einhorn'},
+  {label:'Teddybär im Geschenkballon', url:'produktteddybaerimgeschenkballon.html', icon:'🧸',
+   keys:'teddybär teddy bear kuschel kind kinder baby geschenk'},
+
+  // Hochzeit / Liebe / Valentinstag
+  {label:'Hochzeit Dekoballons', url:'hochzeit.html', icon:'💍',
+   keys:'hochzeit heirat verlobung ring braut deko trauung'},
+  {label:'Hochzeitsballon Deko', url:'ballon-hochzeit-deko.html', icon:'💐',
+   keys:'hochzeit deko ballon blumen braut'},
+  {label:'Liebe & Valentinstag', url:'liebe.html', icon:'💕',
+   keys:'liebe valentinstag herz romance romantisch freund freundin partner'},
+
+  // Mama / Muttertag
+  {label:'Muttertag Ballon', url:'muttertag-ballon.html', icon:'🌷',
+   keys:'mama mutter muttertag mom geschenk blumen'},
+
+  // Papa / Vatertag / Mann
+  {label:'Ballon für Papa & Mann', url:'geschenkballon-mann.html', icon:'👨',
+   keys:'papa vater vatertag mann freund bruder opa geschenk'},
+
+  // Personalisiert
+  {label:'Ballon mit Wunschtext', url:'ballon-wunschtext.html', icon:'✍️',
+   keys:'wunschtext text personalisiert name individuell schrift'},
+  {label:'Ballon mit Namen', url:'ballon-mit-namen.html', icon:'🔤',
+   keys:'name namen personalisiert individuell text ballon'},
+  {label:'Personalisierte Geschenke', url:'personalisierte-geschenke.html', icon:'🎀',
+   keys:'personalisiert individuell name text geschenk'},
+
+  // Produkte spezifisch
+  {label:'Feen-Blumenbox', url:'produktfeenblumenbox.html', icon:'🧚',
+   keys:'fee feen elfe blume box mädchen kind fantasy'},
+  {label:'Dark Chrome Ballon Box', url:'produktdarkchromeballonbox.html', icon:'⚫',
+   keys:'dark chrome schwarz elegant luxus box'},
+  {label:'Boho Luxe Ballon Box', url:'produktballonboxboholuxe.html', icon:'✨',
+   keys:'boho luxe elegant box'},
+  {label:'Blumenkorb mit Foto', url:'produktblumenkorbmitfotomedaillon.html', icon:'📸',
+   keys:'foto bild photo medaillon blumen korb erinnerung'},
+  {label:'Teddybär Blumenbox', url:'produktteddybaerblumenbox.html', icon:'🧸',
+   keys:'teddybär blumen box geschenk'},
+
+  // Ostern / Weihnachten / Saisonal
+  {label:'Ostern Ballons', url:'ostern.html', icon:'🐣',
+   keys:'ostern osterhase ei frühling'},
+  {label:'Weihnachten Geschenk', url:'weihnachten.html', icon:'🎄',
+   keys:'weihnachten nikolaus advent christmas xmas winter'},
+
+  // Stitch / Disney / Frozen / Elsa
+  {label:'Kuscheltiere & Figuren (Stitch, Einhorn…)', url:'kuscheltiere.html', icon:'🦄',
+   keys:'stitch lilo disney frozen elsa anna olaf einhorn unicorn prinzessin princess figur'},
+
+  // Sonstiges
+  {label:'Alle Produkte', url:'kollektionen.html', icon:'🛍️',
+   keys:'alles produkte shop kaufen'},
+  {label:'Ballons Bad Wörishofen', url:'ballons-bad-woerishofen.html', icon:'📍',
+   keys:'bad wörishofen lokal abholung'},
+  {label:'Geschenkballon für Frauen', url:'geschenkballon-frau.html', icon:'🌸',
+   keys:'frau frauen freundin schwester mama geschenk'},
+  {label:'Ballongeschenke', url:'ballongeschenke.html', icon:'🎁',
+   keys:'geschenk ballon idee überraschung'},
 ];
 
 window.showSearchSuggestions = function(q) {
@@ -1750,13 +1811,15 @@ window.showSearchSuggestions = function(q) {
   q = (q||'').trim().toLowerCase();
   if(q.length < 2){box.style.display='none';return;}
   var matches = _searchSuggestions.filter(function(s){
-    return s.label.toLowerCase().includes(q);
+    return s.label.toLowerCase().includes(q) || (s.keys||'').toLowerCase().includes(q);
   }).slice(0,6);
   if(!matches.length){box.style.display='none';return;}
+  var esc = q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   box.innerHTML = matches.map(function(s){
+    var highlighted = s.label.replace(new RegExp('('+esc+')','gi'),'<strong>$1</strong>');
     return '<a href="'+s.url+'" style="display:flex;align-items:center;gap:10px;padding:10px 14px;text-decoration:none;color:#2d2d2d;font-size:.88rem;border-bottom:1px solid #f5eafc;transition:background .15s;" onmouseover="this.style.background=\'#f9eef6\'" onmouseout="this.style.background=\'\'">'+
       '<span style="font-size:1.1rem;">'+s.icon+'</span>'+
-      '<span>'+s.label.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<strong>$1</strong>')+'</span>'+
+      '<span>'+highlighted+'</span>'+
     '</a>';
   }).join('');
   box.style.display='block';
