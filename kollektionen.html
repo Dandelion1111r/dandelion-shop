@@ -1514,6 +1514,17 @@
 
   if(searchInput) searchInput.addEventListener('input', applyFilter);
   if(sortSelect) sortSelect.addEventListener('change', applyFilter);
+
+  // Sync nav search bar with page search
+  var navSearch = document.getElementById('navSearchInput');
+  if(navSearch) {
+    navSearch.addEventListener('input', function(){
+      if(searchInput) searchInput.value = navSearch.value;
+      applyFilter();
+      // scroll to products grid
+      if(grid) grid.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
 })();
 </script>
 

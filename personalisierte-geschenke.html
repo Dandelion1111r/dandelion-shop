@@ -638,6 +638,18 @@
     if(noRes) noRes.style.display = visible.length === 0 ? 'block' : 'none';
   }
   searchInput.addEventListener('input', apply);
+
+  // Sync nav search bar with page search
+  var navSearch = document.getElementById('navSearchInput');
+  if(navSearch) {
+    navSearch.addEventListener('input', function(){
+      if(searchInput) searchInput.value = navSearch.value;
+      if(typeof apply === 'function') apply();
+      else if(typeof applyFilter === 'function') applyFilter();
+      var grid = document.querySelector('.prod-grid');
+      if(grid) grid.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
   if(sortSelect) sortSelect.addEventListener('change', apply);
 })();
 </script>

@@ -778,6 +778,16 @@
   }
 
   searchInput.addEventListener('input', applyFilter);
+
+  // Sync nav search bar with page search
+  var navSearch = document.getElementById('navSearchInput');
+  if(navSearch) {
+    navSearch.addEventListener('input', function(){
+      if(searchInput) searchInput.value = navSearch.value;
+      applyFilter();
+      if(typeof grid !== 'undefined' && grid) grid.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
   sortSelect.addEventListener('change', applyFilter);
 })();
 </script>

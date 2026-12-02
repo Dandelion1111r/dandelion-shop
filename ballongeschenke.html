@@ -719,5 +719,20 @@ function addKollToCart(name,price,img){try{const cart=JSON.parse(localStorage.ge
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js');});}
 </script>
+<script>
+(function(){
+  var navSearch = document.getElementById("navSearchInput");
+  if(!navSearch) return;
+  var cards = document.querySelectorAll(".prod-card");
+  navSearch.addEventListener("input", function(){
+    var q = navSearch.value.trim().toLowerCase();
+    cards.forEach(function(c){
+      c.style.display = (!q || c.textContent.toLowerCase().includes(q)) ? "" : "none";
+    });
+    var grid = document.querySelector(".prod-grid,.koll-grid");
+    if(grid) grid.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+})();
+</script>
 </body>
 </html>

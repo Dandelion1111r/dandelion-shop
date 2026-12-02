@@ -677,6 +677,17 @@
       if(nr) nr.classList.toggle('visible', visible.length === 0);
     }
     if(search) search.addEventListener('input', filterSort);
+
+  // Sync nav search bar with page search
+  var navSearch = document.getElementById('navSearchInput');
+  if(navSearch) {
+    navSearch.addEventListener('input', function(){
+      if(search) search.value = navSearch.value;
+      filterSort();
+      var grid = document.querySelector('.prod-grid');
+      if(grid) grid.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
     if(sort) sort.addEventListener('change', filterSort);
   })();
 </script>
