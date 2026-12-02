@@ -1,4 +1,4 @@
-const CACHE = 'dandelion-v8';
+const CACHE = 'dandelion-v9';
 const CACHE_FIRST = [
   '/',
   '/styles.css',
@@ -74,4 +74,38 @@ self.addEventListener('fetch', e => {
         .catch(() => caches.match(e.request))
     );
   }
+});
+
+// Push-Benachrichtigungen für Bestellstatus
+self.addEventListener('push', e => {
+  let data = { title: 'Dandelion Shop', body: 'Neuigkeit zu Ihrer Bestellung', icon: '/icon192.png', badge: '/icon192.png', url: '/' };
+  if (e.data) {
+    try { Object.assign(data, e.data.json()); } catch (_) { data.body = e.data.text(); }
+  }
+  e.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      icon: data.icon || '/icon192.png',
+      badge: data.badge || '/icon192.png',
+      tag: data.tag || 'bestellung',
+      data: { url: data.url || '/' },
+      requireInteraction: true
+    })
+  );
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const target = (e.notification.data && e.notification.data.url) || '/';
+  e.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      for (const c of list) {
+        if (c.url.includes(self.location.origin) && 'focus' in c) {
+          c.navigate(target);
+          return c.focus();
+        }
+      }
+      if (clients.openWindow) return clients.openWindow(target);
+    })
+  );
 });

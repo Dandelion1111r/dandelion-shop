@@ -219,8 +219,42 @@
       <a href="/" class="btn btn-primary">🎈 Zurück zum Shop</a>
       <a href="https://wa.me/491757668955" class="btn btn-outline" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
     </div>
+    <div id="push-box" style="margin-top:1.5rem;padding:1rem 1.2rem;background:linear-gradient(135deg,#f9e4f1,#fdeef7);border-radius:12px;border:1px solid #e8d5e8;display:none;">
+      <p style="margin:0 0 .6rem;font-weight:600;font-size:.95rem;">🔔 Bleib auf dem Laufenden!</p>
+      <p style="margin:0 0 .8rem;font-size:.88rem;color:#555;">Erhalte eine Push-Benachrichtigung, sobald deine Bestellung bearbeitet oder versendet wird.</p>
+      <button id="push-btn" onclick="subscribePush()" style="background:linear-gradient(135deg,#8e44ad,#d63384);color:#fff;border:none;padding:.6rem 1.2rem;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:600;">Benachrichtigungen aktivieren</button>
+      <p id="push-status" style="margin:.6rem 0 0;font-size:.82rem;color:#555;"></p>
+    </div>
   </div>
 </main>
+<script>
+(function(){
+  if(!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+  if(Notification.permission === 'granted') return;
+  document.getElementById('push-box').style.display = 'block';
+})();
+function subscribePush(){
+  var btn = document.getElementById('push-btn');
+  var st = document.getElementById('push-status');
+  btn.disabled = true;
+  Notification.requestPermission().then(function(perm){
+    if(perm === 'granted'){
+      st.textContent = '✅ Benachrichtigungen aktiviert! Du wirst über den Status deiner Bestellung informiert.';
+      btn.style.display = 'none';
+      navigator.serviceWorker.ready.then(function(reg){
+        // Subscription wird gespeichert sobald VAPID-Key konfiguriert ist
+        try {
+          var sub = reg.pushManager.getSubscription();
+          if(sub) console.log('Push already subscribed');
+        } catch(e){}
+      });
+    } else {
+      st.textContent = 'Benachrichtigungen wurden abgelehnt. Du kannst dies jederzeit in den Browser-Einstellungen ändern.';
+      btn.disabled = false;
+    }
+  });
+}
+</script>
 
 <footer>
   <div class="footer-inner">

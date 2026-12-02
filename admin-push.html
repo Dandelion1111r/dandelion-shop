@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Push-Benachrichtigungen — Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root { --bg:#fff; --fg:#222; --accent:#c0392b; --border:#ddd; --muted:#666; }
+  @media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --bg:#1a1a1a; --fg:#eee; --border:#333; --muted:#aaa; color-scheme:dark; } }
+  body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--fg); padding:2rem 1rem; }
+  .wrap { max-width:600px; margin:0 auto; }
+  h1 { font-size:1.5rem; margin-bottom:1.5rem; }
+  .card { border:1px solid var(--border); border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; }
+  label { display:block; font-size:.875rem; color:var(--muted); margin-bottom:.4rem; }
+  input, textarea, select {
+    width:100%; box-sizing:border-box; padding:.6rem .8rem;
+    border:1px solid var(--border); border-radius:6px;
+    background:var(--bg); color:var(--fg); font-size:1rem;
+    margin-bottom:1rem;
+  }
+  textarea { min-height:80px; resize:vertical; }
+  button {
+    background:var(--accent); color:#fff; border:none;
+    padding:.7rem 1.5rem; border-radius:6px; cursor:pointer;
+    font-size:1rem; font-weight:600;
+  }
+  button:disabled { opacity:.5; cursor:default; }
+  #status { margin-top:1rem; padding:.8rem; border-radius:6px; display:none; }
+  #status.ok { background:#d4edda; color:#155724; }
+  #status.err { background:#f8d7da; color:#721c24; }
+  #loginBox { margin-bottom:1.5rem; }
+  #appBox { display:none; }
+  .token-list { max-height:200px; overflow-y:auto; font-size:.8rem; font-family:monospace; }
+  .token-item { padding:.3rem .5rem; border-bottom:1px solid var(--border); cursor:pointer; }
+  .token-item:hover { background:var(--accent); color:#fff; }
+  .badge { background:var(--accent); color:#fff; border-radius:99px; font-size:.75rem; padding:.1rem .5rem; margin-left:.5rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌼 Push-Benachrichtigungen — Admin</h1>
+
+  <!-- Login -->
+  <div class="card" id="loginBox">
+    <label>Admin-Passwort (Firebase Email + Passwort)</label>
+    <input type="email" id="loginEmail" placeholder="admin@dandelion1111.de">
+    <input type="password" id="loginPass" placeholder="Passwort">
+    <button onclick="doLogin()">Anmelden</button>
+    <div id="loginStatus" style="margin-top:.5rem;color:red;font-size:.875rem;"></div>
+  </div>
+
+  <!-- App -->
+  <div id="appBox">
+    <div class="card">
+      <h2 style="margin:0 0 1rem;font-size:1.1rem;">Benachrichtigung senden</h2>
+      <label>Betreff</label>
+      <input type="text" id="notifTitle" value="Dandelion Shop — Bestellupdate">
+      <label>Nachricht</label>
+      <textarea id="notifBody" placeholder="Ihre Bestellung #1234 wurde versendet 🎉"></textarea>
+      <label>Link (optional)</label>
+      <input type="url" id="notifUrl" value="https://www.dandelion1111.de/">
+      <label>Empfänger</label>
+      <select id="notifTarget">
+        <option value="all">Alle Abonnenten</option>
+        <option value="select">Bestimmtes Token (aus Liste unten)</option>
+      </select>
+      <input type="text" id="notifToken" placeholder="Token-ID" style="display:none">
+      <button onclick="sendNotification()" id="sendBtn">Benachrichtigung senden</button>
+      <div id="status"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 1rem;font-size:1.1rem;">Abonnenten <span class="badge" id="tokenCount">0</span></h2>
+      <div class="token-list" id="tokenList"><em style="color:var(--muted)">Lädt…</em></div>
+    </div>
+
+    <div class="card" style="font-size:.875rem;color:var(--muted)">
+      <strong>Einrichtung VAPID-Key:</strong><br>
+      Firebase Console → Projekteinstellungen → Cloud Messaging →<br>
+      Web-Push-Zertifikate → "Schlüsselpaar generieren".<br>
+      Den öffentlichen Schlüssel in <code>push-notify.js</code> eintragen.<br><br>
+      <strong>Push senden via API (curl):</strong><br>
+      <code style="font-size:.75rem;word-break:break-all">
+      curl -X POST https://fcm.googleapis.com/v1/projects/dandelion1111-5cff0/messages:send \<br>
+      -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \<br>
+      -H "Content-Type: application/json" \<br>
+      -d '{"message":{"token":"DEVICE_TOKEN","notification":{"title":"Titel","body":"Text"}}}'
+      </code>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js';
+import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js';
+import { getFirestore, collection, getDocs, doc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js';
+
+const app = initializeApp({
+  apiKey: 'AIzaSyAgTZyCOj8iGztcVlvrfH1bMCT4bMeeLeg',
+  authDomain: 'dandelion1111-5cff0.firebaseapp.com',
+  projectId: 'dandelion1111-5cff0'
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let tokens = [];
+
+window.doLogin = async function() {
+  const email = document.getElementById('loginEmail').value;
+  const pass = document.getElementById('loginPass').value;
+  document.getElementById('loginStatus').textContent = '';
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('appBox').style.display = 'block';
+    loadTokens();
+  } catch (err) {
+    document.getElementById('loginStatus').textContent = 'Fehler: ' + err.message;
+  }
+};
+
+async function loadTokens() {
+  const snap = await getDocs(collection(db, 'pushTokens'));
+  tokens = [];
+  snap.forEach(d => tokens.push({ id: d.id, ...d.data() }));
+  document.getElementById('tokenCount').textContent = tokens.filter(t => t.active).length;
+  const list = document.getElementById('tokenList');
+  if (!tokens.length) { list.innerHTML = '<em style="color:var(--muted)">Keine Abonnenten</em>'; return; }
+  list.innerHTML = tokens.map(t =>
+    `<div class="token-item" onclick="selectToken('${t.id}')" title="${t.id}">
+      ${t.orderId ? '🛍️ Bestellung: '+t.orderId+' — ' : ''}
+      ${t.createdAt ? new Date(t.createdAt).toLocaleString('de-DE') : ''}
+      ${t.active ? '' : ' <em>(inaktiv)</em>'}
+    </div>`
+  ).join('');
+}
+
+window.selectToken = function(id) {
+  document.getElementById('notifTarget').value = 'select';
+  document.getElementById('notifToken').style.display = '';
+  document.getElementById('notifToken').value = id;
+};
+
+document.getElementById('notifTarget').addEventListener('change', function() {
+  document.getElementById('notifToken').style.display = this.value === 'select' ? '' : 'none';
+});
+
+window.sendNotification = async function() {
+  const title = document.getElementById('notifTitle').value.trim();
+  const body = document.getElementById('notifBody').value.trim();
+  const url = document.getElementById('notifUrl').value.trim();
+  const target = document.getElementById('notifTarget').value;
+  const tokenId = document.getElementById('notifToken').value.trim();
+  if (!title || !body) { showStatus('Bitte Betreff und Nachricht eingeben.', false); return; }
+
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  showStatus('Wird gesendet…', null);
+
+  try {
+    // Tokens bestimmen
+    const list = target === 'select'
+      ? tokens.filter(t => t.id === tokenId)
+      : tokens.filter(t => t.active);
+
+    if (!list.length) { showStatus('Keine Empfänger gefunden.', false); btn.disabled = false; return; }
+
+    // Payload vorbereiten
+    const payload = JSON.stringify({ title, body, url, tag: 'bestellung-' + Date.now() });
+
+    // Hinweis: Web Push Protokoll erfordert Server-Side Sending (VAPID Signing).
+    // Diese Seite zeigt die Tokens — das eigentliche Senden erfolgt via
+    // Firebase Cloud Messaging API oder eigenem Backend.
+    // Hier wird das Payload in Firestore gespeichert + Admin kann es manuell senden.
+
+    // Payload in Firestore speichern als "pending notification"
+    const { addDoc, collection: col, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore.js');
+    await addDoc(col(db, 'pendingNotifications'), {
+      title, body, url,
+      tokens: list.map(t => t.id),
+      sentAt: new Date().toISOString(),
+      status: 'pending'
+    });
+
+    showStatus(`✅ ${list.length} Benachrichtigung(en) in Firestore gespeichert. Senden via FCM-API erforderlich.`, true);
+  } catch (err) {
+    showStatus('Fehler: ' + err.message, false);
+  }
+  btn.disabled = false;
+};
+
+function showStatus(msg, ok) {
+  const el = document.getElementById('status');
+  el.textContent = msg;
+  el.className = ok === true ? 'ok' : ok === false ? 'err' : '';
+  el.style.display = 'block';
+}
+</script>
+</body>
+</html>
