@@ -3,7 +3,7 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.dandelion1111.de/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
@@ -437,6 +437,33 @@
     <image:image>
       <image:loc>https://www.dandelion1111.de/weihnachts-nussknacker-box-rosa.webp</image:loc>
       <image:title>Weihnachts-Nussknacker-Box Rosa – Dandelion 11:11</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dandelion1111.de/journal-weihnachtsgeschenk-kind-2026.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dandelion1111.de/frozen-elsa-ballon-kindergeburtstag-geschenk.webp</image:loc>
+      <image:title>Weihnachtsgeschenke für Kinder 2026 – Dandelion 11:11</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dandelion1111.de/journal-geburtstagsgeschenk-mann-ideen.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dandelion1111.de/lamborghini-modellauto-bilderrahmen-blau.webp</image:loc>
+      <image:title>Geburtstagsgeschenk für Männer 2026 – Dandelion 11:11</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dandelion1111.de/journal-personalisiertes-geschenk-beste-freundin.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dandelion1111.de/kundin-personalisierter-geburtstagsballon.webp</image:loc>
+      <image:title>Personalisiertes Geschenk für beste Freundin – Dandelion 11:11</image:title>
     </image:image>
   </url>
   <url>
