@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Bestellung verfolgen | Dandelion 11:11</title>
+<meta name="description" content="Verfolge deine Bestellung bei Dandelion 11:11 – gib deine Bestellnummer ein und sieh den aktuellen Status deiner personalisierten Ballons.">
+<link rel="icon" type="image/png" href="Dandelionlogo-fixed.webp">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="appletouchicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#8e44ad">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="Dandelionlogo-fixed.webp" as="image" fetchpriority="high">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="stylesheet" href="/styles.css?v=20261005">
+<link rel="canonical" href="https://www.dandelion1111.de/bestellung-verfolgen.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dandelion 11:11">
+<meta property="og:title" content="Bestellung verfolgen | Dandelion 11:11">
+<meta property="og:description" content="Verfolge deine Bestellung bei Dandelion 11:11.">
+<meta property="og:image" content="https://www.dandelion1111.de/Dandelionlogo-fixed.webp">
+<meta property="og:url" content="https://www.dandelion1111.de/bestellung-verfolgen.html">
+<meta name="robots" content="noindex, follow">
+<meta name="author" content="Dandelion 11:11">
+<style>
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:swap;src:url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2") format("woff2")}
+@font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:swap;src:url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2") format("woff2")}
+.fas{font-family:"Font Awesome 6 Free";font-weight:900;font-style:normal;display:inline-block}
+.fab{font-family:"Font Awesome 6 Brands";font-weight:400;font-style:normal;display:inline-block}
+.fa-search:before{content:"\f002"}.fa-bars:before{content:"\f0c9"}.fa-times:before{content:"\f00d"}
+.fa-whatsapp:before{content:"\f232"}.fa-instagram:before{content:"\f16d"}.fa-tiktok:before{content:"\e07b"}
+.fa-shopping-bag:before{content:"\f290"}.fa-box:before{content:"\f466"}.fa-check-circle:before{content:"\f058"}
+.fa-clock:before{content:"\f017"}.fa-truck:before{content:"\f0d1"}.fa-gift:before{content:"\f06b"}
+.fa-paint-brush:before{content:"\f1fc"}.fa-exclamation-circle:before{content:"\f06a"}.fa-spinner:before{content:"\f110"}
+.fa-spin{animation:fa-spin 1s infinite linear}@keyframes fa-spin{0%{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* PAGE STYLES */
+.track-wrap{max-width:640px;margin:0 auto;padding:40px 16px 60px;}
+.track-hero{text-align:center;margin-bottom:36px;}
+.track-hero h1{font-size:1.6rem;color:var(--purple,#8e44ad);margin-bottom:8px;}
+.track-hero p{color:var(--text-light,#5f5f5f);font-size:.95rem;}
+.track-form{background:#fff;border-radius:18px;padding:28px 24px;box-shadow:0 4px 20px rgba(142,68,173,.1);margin-bottom:28px;}
+.track-form label{display:block;font-weight:600;font-size:.9rem;margin-bottom:8px;color:var(--purple,#8e44ad);}
+.track-input-row{display:flex;gap:10px;}
+.track-input{flex:1;padding:12px 16px;border:2px solid #e0d0ee;border-radius:12px;font-size:.95rem;font-family:inherit;transition:border-color .2s;outline:none;}
+.track-input:focus{border-color:var(--purple,#8e44ad);}
+.track-btn{background:var(--purple,#8e44ad);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap;transition:background .2s;}
+.track-btn:hover{background:#7d3c98;}
+.track-btn:disabled{background:#ccc;cursor:not-allowed;}
+.track-hint{font-size:.8rem;color:#999;margin-top:8px;}
+
+/* Result card */
+.order-result{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 20px rgba(142,68,173,.1);display:none;}
+.order-result.visible{display:block;}
+.order-id-badge{background:linear-gradient(135deg,#f3e6f9,#fdeef7);border-radius:10px;padding:10px 16px;font-size:.82rem;color:#8e44ad;font-weight:600;margin-bottom:18px;word-break:break-all;}
+.order-status-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.status-icon{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.status-icon.neu{background:#fff3cd;color:#d68910;}
+.status-icon.bearbeitung{background:#d1ecf1;color:#0c7a8b;}
+.status-icon.bereit{background:#d4edda;color:#1a7a3f;}
+.status-icon.versendet{background:#cce5ff;color:#0056b3;}
+.status-icon.geliefert{background:#d4edda;color:#1a7a3f;}
+.status-label{font-size:1rem;font-weight:700;color:#333;}
+.status-sub{font-size:.82rem;color:#888;margin-top:2px;}
+
+/* Timeline */
+.timeline{margin:20px 0;}
+.tl-step{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;position:relative;}
+.tl-dot{width:28px;height:28px;border-radius:50%;border:2px solid #e0d0ee;background:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;position:relative;z-index:1;}
+.tl-dot.done{background:var(--purple,#8e44ad);border-color:var(--purple,#8e44ad);color:#fff;}
+.tl-dot.active{background:#fff3cd;border-color:#d68910;color:#d68910;}
+.tl-line{position:absolute;left:13px;top:28px;width:2px;height:calc(100% + 2px);background:#e0d0ee;}
+.tl-step:last-child .tl-line{display:none;}
+.tl-label{font-size:.88rem;font-weight:600;color:#333;padding-top:4px;}
+.tl-sublabel{font-size:.78rem;color:#999;}
+
+/* Items */
+.order-items-title{font-weight:700;font-size:.88rem;color:var(--purple,#8e44ad);margin:18px 0 10px;text-transform:uppercase;letter-spacing:.5px;}
+.order-item-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0eaf5;font-size:.88rem;}
+.order-item-row:last-child{border-bottom:none;}
+.order-total-row{display:flex;justify-content:space-between;padding:10px 0 0;font-weight:700;font-size:.95rem;color:var(--purple,#8e44ad);}
+
+/* Not found */
+.not-found{text-align:center;padding:28px 0;color:#888;}
+.not-found i{font-size:2.5rem;color:#e0d0ee;margin-bottom:12px;display:block;}
+
+/* WA help */
+.wa-help-box{background:linear-gradient(135deg,#e8f8ef,#d4f0e2);border-radius:14px;padding:18px 20px;margin-top:22px;display:flex;align-items:center;gap:14px;}
+.wa-help-box i{font-size:2rem;color:#25D366;flex-shrink:0;}
+.wa-help-box p{font-size:.88rem;color:#2d7a4a;margin:0;}
+.wa-help-box a{color:#1a6b3a;font-weight:700;text-decoration:none;}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Zum Inhalt springen</a>
+
+<div class="topbar">
+  <div class="topbar-brand">✨ Dandelion 11:11 ✨</div>
+  <div style="font-size:var(--fs-sm);opacity:0.9;margin-bottom:6px;">Personalisierte Ballons &amp; Geschenke für jeden Anlass</div>
+  <div class="topbar-divider"></div>
+  <div class="topbar-info">🎈 Kostenlose Lieferung ab 80 € &nbsp;|&nbsp; Persönliche Beratung via WhatsApp</div>
+</div>
+
+<header>
+  <div class="nav-inner" style="display:flex;flex-direction:row;align-items:center;">
+    <div class="logo-wrap" style="position:relative;flex-shrink:0;">
+      <a href="/" aria-label="Dandelion 11:11 – Startseite" style="display:flex;align-items:flex-end;gap:10px;text-decoration:none;">
+        <img width="340" height="311" src="Dandelionlogo-fixed.webp" srcset="thumbs/Dandelionlogo-fixed.webp 200w, Dandelionlogo-fixed.webp 800w" sizes="(max-width:768px) 56px, 155px" alt="Dandelion 11:11" fetchpriority="low" loading="eager">
+        <div class="logo-wordmark">
+          <span class="wm-name">Dandelion 11:11</span>
+          <span class="wm-tagline">✨ Momente, die bleiben. ✨</span>
+        </div>
+      </a>
+    </div>
+    <ul class="nav-links" style="display:flex;flex-direction:row;list-style:none;gap:16px;padding:0;margin:0 0 0 auto;">
+      <li style="list-style:none;"><a href="/" class="nav-page-link">Shop</a></li>
+      <li style="list-style:none;"><a href="kollektionen.html" class="nav-page-link">Kollektionen</a></li>
+      <li style="list-style:none;"><a href="ueber-uns.html" class="nav-page-link">Über uns</a></li>
+      <li style="list-style:none;"><a href="kontakt.html" class="nav-page-link">Kontakt</a></li>
+      <li style="list-style:none;"><a href="faq.html" class="nav-page-link">FAQ</a></li>
+    </ul>
+    <div class="nav-icons" style="margin-left:24px;">
+      <span onclick="location.href='/'" style="cursor:pointer;display:inline-flex;align-items:center;" role="button" aria-label="Warenkorb" tabindex="0"><i class="fas fa-shopping-bag" aria-hidden="true"></i></span>
+      <button class="hamburger" onclick="const nl=document.querySelector('.nav-links');const open=nl.classList.toggle('open');this.setAttribute('aria-expanded',open);event.stopPropagation();" aria-label="Menü öffnen" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+
+<div id="main-content" class="track-wrap">
+  <div class="track-hero">
+    <div style="font-size:2.8rem;margin-bottom:12px;">📦</div>
+    <h1>Bestellung verfolgen</h1>
+    <p>Gib deine Bestellnummer ein, um den aktuellen Status zu sehen.</p>
+  </div>
+
+  <div class="track-form">
+    <label for="orderIdInput">Bestellnummer</label>
+    <div class="track-input-row">
+      <input type="text" id="orderIdInput" class="track-input" placeholder="z.B. DAN-20261202-1234" autocomplete="off" spellcheck="false">
+      <button class="track-btn" id="trackBtn" onclick="trackOrder()">
+        <i class="fas fa-search"></i> Suchen
+      </button>
+    </div>
+    <div class="track-hint">Die Bestellnummer findest du in deiner Bestätigungs-E-Mail oder WhatsApp-Nachricht.</div>
+  </div>
+
+  <div class="order-result" id="orderResult">
+    <!-- filled by JS -->
+  </div>
+
+  <div class="wa-help-box">
+    <i class="fab fa-whatsapp"></i>
+    <p>Hast du deine Bestellnummer nicht zur Hand? <br>Schreib uns einfach auf <a href="https://wa.me/491757668955" target="_blank" rel="noopener">WhatsApp</a> – wir helfen dir sofort weiter! 💜</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div style="font-size:1.3rem;font-weight:700;letter-spacing:2px;color:#fff;margin-bottom:12px;">✨ Dandelion 11:11 ✨</div>
+      <p style="font-size:.9rem;line-height:1.65;opacity:.75;margin-top:8px;">Handgemachte Erlebnisballons. Mit Liebe gestaltet.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Shop</h3>
+      <a href="/">Alle Ballons</a>
+      <a href="geburtstag.html">Geburtstag</a>
+      <a href="hochzeit.html">Hochzeit</a>
+      <a href="babyparty.html">Babyparty</a>
+    </div>
+    <div class="footer-col">
+      <h3>Info</h3>
+      <a href="ueber-uns.html">Über uns</a>
+      <a href="kontakt.html">Kontakt</a>
+      <a href="faq.html">FAQ</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Dandelion 11:11 · Alle Rechte vorbehalten</span>
+    <div class="social-links">
+      <a href="https://www.instagram.com/dandelion11_design?igsh=bDY2YWR2YTk2OWFj&utm_source=qr" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@raluca.jidvian?_r=1&_t=ZG-96u5t8J7tw1" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="https://wa.me/491757668955" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/491757668955" target="_blank" aria-label="WhatsApp Kontakt" class="wa-fab" rel="noopener">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+// Firebase config
+var _fbConfig = {
+  apiKey: "AIzaSyAgTZyCOj8iGztcVlvrfH1bMCT4bMeeLeg",
+  authDomain: "dandelion1111-5cff0.firebaseapp.com",
+  projectId: "dandelion1111-5cff0",
+  storageBucket: "dandelion1111-5cff0.firebasestorage.app",
+  messagingSenderId: "866002511071",
+  appId: "1:866002511071:web:6751757b0259fdfdad356a"
+};
+
+var db = null;
+
+function initFb() {
+  if (db) return Promise.resolve();
+  return new Promise(function(resolve) {
+    var scripts = [
+      'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
+      'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'
+    ];
+    var loaded = 0;
+    scripts.forEach(function(src) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function() {
+        loaded++;
+        if (loaded === scripts.length) {
+          if (!firebase.apps.length) firebase.initializeApp(_fbConfig);
+          db = firebase.firestore();
+          resolve();
+        }
+      };
+      document.head.appendChild(s);
+    });
+  });
+}
+
+var STATUS_MAP = {
+  'neu':         { label: 'Bestellung eingegangen', sub: 'Deine Bestellung wurde erfolgreich aufgenommen.', icon: 'fa-clock', cls: 'neu', step: 1 },
+  'bearbeitung': { label: 'In Bearbeitung', sub: 'Dein Geschenk wird gerade liebevoll gestaltet.', icon: 'fa-paint-brush', cls: 'bearbeitung', step: 2 },
+  'bereit':      { label: 'Versandbereit', sub: 'Dein Geschenk ist fertig und wird bald versendet.', icon: 'fa-gift', cls: 'bereit', step: 3 },
+  'versendet':   { label: 'Versendet', sub: 'Dein Paket ist unterwegs. 🚚', icon: 'fa-truck', cls: 'versendet', step: 4 },
+  'geliefert':   { label: 'Geliefert', sub: 'Dein Geschenk ist angekommen. Viel Freude damit! 🎉', icon: 'fa-check-circle', cls: 'geliefert', step: 5 }
+};
+
+var STEPS = [
+  { key: 'neu',         label: 'Bestellt',      sub: 'Bestellung eingegangen' },
+  { key: 'bearbeitung', label: 'In Arbeit',      sub: 'Wird gestaltet' },
+  { key: 'bereit',      label: 'Versandbereit',  sub: 'Fertiggestellt' },
+  { key: 'versendet',   label: 'Versendet',      sub: 'Unterwegs' },
+  { key: 'geliefert',   label: 'Geliefert',      sub: 'Angekommen' }
+];
+
+function formatDate(ts) {
+  if (!ts) return '';
+  var d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+function formatEuro(val) {
+  return parseFloat(val || 0).toFixed(2).replace('.', ',') + ' €';
+}
+
+function renderResult(order) {
+  var status = (order.status || 'neu').toLowerCase();
+  var sm = STATUS_MAP[status] || STATUS_MAP['neu'];
+  var currentStep = sm.step;
+
+  // Timeline HTML
+  var tlHtml = STEPS.map(function(step, i) {
+    var stepNum = i + 1;
+    var isDone = stepNum < currentStep;
+    var isActive = stepNum === currentStep;
+    var dotCls = isDone ? 'done' : (isActive ? 'active' : '');
+    var dotIcon = isDone ? '✓' : (isActive ? '●' : '○');
+    return '<div class="tl-step">'
+      + '<div class="tl-line"></div>'
+      + '<div class="tl-dot ' + dotCls + '">' + dotIcon + '</div>'
+      + '<div><div class="tl-label">' + step.label + '</div>'
+      + '<div class="tl-sublabel">' + step.sub + '</div></div>'
+      + '</div>';
+  }).join('');
+
+  // Items HTML
+  var items = order.items || order.cart || [];
+  var itemsHtml = '';
+  if (items.length) {
+    itemsHtml = '<div class="order-items-title">Bestellte Artikel</div>';
+    items.forEach(function(it) {
+      itemsHtml += '<div class="order-item-row">'
+        + '<span>' + (it.productName || it.name || it.message || 'Artikel') + '</span>'
+        + '<span>' + formatEuro(it.price) + '</span>'
+        + '</div>';
+    });
+    var total = order.total || items.reduce(function(s, it) { return s + parseFloat(it.price || 0); }, 0);
+    itemsHtml += '<div class="order-total-row"><span>Gesamt</span><span>' + formatEuro(total) + '</span></div>';
+  }
+
+  // Tracking link
+  var trackHtml = '';
+  if (order.trackingUrl) {
+    trackHtml = '<div style="margin-top:16px;"><a href="' + order.trackingUrl + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:var(--purple,#8e44ad);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:700;font-size:.88rem;"><i class="fas fa-truck"></i> Paket verfolgen</a></div>';
+  } else if (order.trackingNumber) {
+    trackHtml = '<div style="margin-top:12px;font-size:.85rem;color:#666;">Tracking-Nummer: <strong>' + order.trackingNumber + '</strong></div>';
+  }
+
+  var dateHtml = order.createdAt ? '<div style="font-size:.8rem;color:#aaa;margin-bottom:8px;">Bestellt am: ' + formatDate(order.createdAt) + '</div>' : '';
+
+  document.getElementById('orderResult').innerHTML =
+    '<div class="order-id-badge">📦 Bestellnummer: ' + (order.orderId || order.id || '—') + '</div>'
+    + dateHtml
+    + '<div class="order-status-row">'
+    + '<div class="status-icon ' + sm.cls + '"><i class="fas ' + sm.icon + '"></i></div>'
+    + '<div><div class="status-label">' + sm.label + '</div><div class="status-sub">' + sm.sub + '</div></div>'
+    + '</div>'
+    + '<div class="timeline">' + tlHtml + '</div>'
+    + trackHtml
+    + itemsHtml;
+  document.getElementById('orderResult').classList.add('visible');
+}
+
+function renderNotFound(id) {
+  document.getElementById('orderResult').innerHTML =
+    '<div class="not-found">'
+    + '<i class="fas fa-exclamation-circle"></i>'
+    + '<p>Keine Bestellung mit der Nummer <strong>' + id + '</strong> gefunden.</p>'
+    + '<p style="font-size:.85rem;margin-top:8px;">Bitte überprüfe die Nummer und versuche es erneut, oder kontaktiere uns via WhatsApp.</p>'
+    + '</div>';
+  document.getElementById('orderResult').classList.add('visible');
+}
+
+function trackOrder() {
+  var input = document.getElementById('orderIdInput').value.trim();
+  if (!input) { document.getElementById('orderIdInput').focus(); return; }
+
+  var btn = document.getElementById('trackBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Suche…';
+  document.getElementById('orderResult').classList.remove('visible');
+
+  initFb().then(function() {
+    // Search by orderId field first
+    db.collection('orders').where('orderId', '==', input).limit(1).get()
+      .then(function(snap) {
+        if (!snap.empty) {
+          var doc = snap.docs[0];
+          var data = Object.assign({ id: doc.id }, doc.data());
+          renderResult(data);
+        } else {
+          // Try by document ID directly
+          return db.collection('orders').doc(input).get().then(function(doc) {
+            if (doc.exists) {
+              renderResult(Object.assign({ id: doc.id }, doc.data()));
+            } else {
+              // Try by email (last resort: show latest order for that email)
+              renderNotFound(input);
+            }
+          });
+        }
+      })
+      .catch(function(err) {
+        console.error(err);
+        renderNotFound(input);
+      })
+      .finally(function() {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-search"></i> Suchen';
+      });
+  }).catch(function() {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-search"></i> Suchen';
+  });
+}
+
+// Enter key support
+document.getElementById('orderIdInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') trackOrder();
+});
+
+// Auto-fill from URL param ?id=...
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var id = params.get('id') || params.get('order');
+  if (id) {
+    document.getElementById('orderIdInput').value = id;
+    trackOrder();
+  }
+})();
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-88K056PN19"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-88K056PN19');</script>
+</body>
+</html>

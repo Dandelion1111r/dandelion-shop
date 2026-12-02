@@ -571,6 +571,38 @@ var CAPACITY_NOTICE_TEXT = '⚠️ Wir sind aktuell sehr ausgelastet – neue Be
 <!-- URGENCY BAR -->
 <div id="urgencyBar" style="background:var(--purple);color:#fff;text-align:center;font-size:var(--fs-xs);font-weight:600;padding:6px 10px;letter-spacing:0.3px;"></div>
 
+<!-- WEIHNACHTS COUNTDOWN BANNER -->
+<div id="xmasCountdownBanner" style="display:none;background:linear-gradient(90deg,#1a4a1a,#2d5a1b,#1a4a1a);color:#fff;text-align:center;padding:10px 16px;font-family:inherit;border-bottom:2px solid #c8a200;">
+  <div style="max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;">
+    <span style="font-size:1.1rem;">🎄</span>
+    <span style="font-size:.9rem;font-weight:600;">Jetzt bestellen – pünktlich zu Weihnachten geliefert!</span>
+    <span style="font-size:.8rem;opacity:.85;">Bestellschluss: <strong>18. Dezember 2026</strong></span>
+    <span id="xmasCountdown" style="background:rgba(255,255,255,.15);border-radius:8px;padding:4px 12px;font-size:.82rem;font-weight:700;letter-spacing:.5px;"></span>
+    <a href="weihnachten.html" style="background:#c8a200;color:#1a0a00;padding:5px 14px;border-radius:20px;font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap;">Jetzt entdecken →</a>
+  </div>
+</div>
+<script>
+(function(){
+  var deadline = new Date('2026-12-18T23:59:59');
+  var now = new Date();
+  if(now > deadline) return;
+  var banner = document.getElementById('xmasCountdownBanner');
+  var counter = document.getElementById('xmasCountdown');
+  if(banner) banner.style.display = 'block';
+  function updateCountdown(){
+    var now = new Date();
+    var diff = deadline - now;
+    if(diff <= 0){ if(banner) banner.style.display='none'; return; }
+    var days = Math.floor(diff/86400000);
+    var hrs = Math.floor((diff%86400000)/3600000);
+    var mins = Math.floor((diff%3600000)/60000);
+    if(counter) counter.textContent = 'Noch ' + days + 'T ' + hrs + 'h ' + mins + 'min';
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+})();
+</script>
+
 <!-- TOPBAR -->
 <div class="topbar">
   <div class="topbar-brand">✨ Dandelion 11:11 ✨</div>
@@ -1635,6 +1667,7 @@ var CAPACITY_NOTICE_TEXT = '⚠️ Wir sind aktuell sehr ausgelastet – neue Be
       <a href="ueber-uns.html" data-i18n="footer_link_ueber">Über uns</a>
       <a href="journal.html">Dandelion Journal</a>
       <a href="faq.html">FAQ</a>
+      <a href="bestellung-verfolgen.html">Bestellung verfolgen</a>
       <a href="kontakt.html" data-i18n="footer_link_kontakt">Kontakt</a>
       <a href="versand.html" data-i18n="footer_link_versand">Versand &amp; Rückgabe</a>
       <a href="impressum.html">Impressum</a>

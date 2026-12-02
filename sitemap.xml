@@ -1497,8 +1497,35 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://www.dandelion1111.de/bestellung-verfolgen.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.dandelion1111.de/journal-hochzeitsgeschenk-personalisiert.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dandelion1111.de/hochzeitsballon-box-lila.webp</image:loc>
+      <image:title>Hochzeitsgeschenk personalisiert – Dandelion 11:11</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dandelion1111.de/journal-valentinstag-geschenk-freundin.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dandelion1111.de/heissluftballon-valentinstag.webp</image:loc>
+      <image:title>Valentinstag Geschenk Freundin – Dandelion 11:11</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dandelion1111.de/journal-muttertag-geschenk-handgemacht.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.dandelion1111.de/ballon-lila-champagner.webp</image:loc>
+      <image:title>Muttertagsgeschenk handgemacht – Dandelion 11:11</image:title>
+    </image:image>
   </url>
 </urlset>
